@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background">
+
+    <!-- 首页内容 -->
+    <LinearLayout
+        android:id="@+id/homeContent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:visibility="visible">
+
+        <!-- 搜索栏 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@color/primary"
+            android:gravity="center"
+            android:paddingHorizontal="16dp">
+
+            <EditText
+                android:id="@+id/etSearch"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:hint="搜索物品..."
+                android:background="@drawable/ic_launcher_background"
+                android:backgroundTint="@color/white"
+                android:paddingHorizontal="12dp"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnSearch"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="搜索"
+                android:textSize="14sp"
+                android:layout_marginStart="8dp"
+                android:backgroundTint="@color/success" />
+        </LinearLayout>
+
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipeRefresh"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.core.widget.NestedScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- 智能推荐标题 -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="   🔥 智能匹配推荐"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/warning"
+                        android:padding="12dp"
+                        android:layout_marginTop="8dp" />
+
+                    <!-- 推荐横向列表 -->
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvMatch"
+                        android:layout_width="match_parent"
+                        android:layout_height="160dp"
+                        android:nestedScrollingEnabled="false" />
+
+                    <!-- 分类Tab -->
+                    <com.google.android.material.tabs.TabLayout
+                        android:id="@+id/tabLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="8dp"
+                        app:tabMode="fixed">
+
+                        <com.google.android.material.tabs.TabItem
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="失物" />
+
+                        <com.google.android.material.tabs.TabItem
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="拾物" />
+
+                    </com.google.android.material.tabs.TabLayout>
+
+                    <!-- 物品列表（嵌在 NestedScrollView 中用此属性确保完全展开） -->
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvGoods"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false" />
+
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    </LinearLayout>
+
+    <!-- 发布页面 -->
+    <LinearLayout
+        android:id="@+id/publishContent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone"
+        android:padding="40dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="发布新物品"
+            android:gravity="center"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="40dp" />
+
+        <Button
+            android:id="@+id/btnPublishLost"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="📢  发布失物信息"
+            android:textSize="16sp"
+            android:backgroundTint="@color/danger"
+            android:layout_marginBottom="20dp" />
+
+        <Button
+            android:id="@+id/btnPublishFind"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="📦  发布拾物招领"
+            android:textSize="16sp"
+            android:backgroundTint="@color/success" />
+    </LinearLayout>
+
+    <!-- 我的页面 -->
+    <LinearLayout
+        android:id="@+id/mineContent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:visibility="gone"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:text="张"
+            android:textSize="32sp"
+            android:textColor="@color/white"
+            android:gravity="center"
+            android:background="@drawable/ic_launcher_background"
+            android:backgroundTint="@color/primary"
+            android:layout_marginTop="40dp" />
+
+        <TextView
+            android:id="@+id/tvMineName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="张三"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="12dp" />
+
+        <TextView
+            android:id="@+id/tvMineId"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="学号：2023001"
+            android:textSize="14sp"
+            android:textColor="@color/text_secondary"
+            android:layout_marginBottom="24dp" />
+
+        <Button
+            android:id="@+id/btnMyPublish"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="我的发布"
+            android:backgroundTint="@color/primary"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnMyClaims"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="我的认领"
+            android:backgroundTint="@color/warning"
+            android:layout_marginBottom="24dp" />
+
+        <Button
+            android:id="@+id/btnLogout"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="退出登录"
+            android:backgroundTint="@color/danger" />
+    </LinearLayout>
+
+    <!-- 底部导航 -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        app:menu="@menu/bottom_nav_menu"
+        app:itemIconTint="@color/primary"
+        app:itemTextColor="@color/text_secondary" />
+
+</LinearLayout>

@@ -1,0 +1,27 @@
+# Node
+node_modules/
+dist/
+
+# Java / Maven / Gradle
+*.class
+*.jar
+*.war
+target/
+build/
+.gradle/
+local.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+application-local.yml
